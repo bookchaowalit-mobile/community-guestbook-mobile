@@ -45,8 +45,10 @@ flutter run
 CI (`.github/workflows/build.yml`) pins Flutter in the workflow `env`,
 resolves dependencies with `flutter pub get --enforce-lockfile`, runs the same
 format/analyze/test checks (all fail closed) plus the shared
-`platform-ci-workflows` `security.yml` scan, and builds a debug APK on pushes
-to `main`.
+`platform-ci-workflows` `security.yml` scan. Pushes to `main` and manual workflow
+runs build a debug APK after both checks pass. Download
+`guestbook-debug-apk-NOT-FOR-STORE` from the workflow artifacts and verify
+`SHA256SUMS` before installing it on a test device.
 
 ## Build
 
