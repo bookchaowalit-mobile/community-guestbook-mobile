@@ -30,6 +30,11 @@ class AboutScreen extends StatelessWidget {
             'analytics or network calls. Your data is saved locally on this '
             'device and removed when you uninstall the app.',
           ),
+          const SizedBox(height: 8),
+          const SelectableText(
+            'Full policy: github.com/bookchaowalit-mobile/'
+            'community-guestbook-mobile/blob/main/PRIVACY.md',
+          ),
           const SizedBox(height: 16),
           Text('Made by Chaowalit Greepoke · bookchaowalit.com',
               style: textTheme.bodySmall),
