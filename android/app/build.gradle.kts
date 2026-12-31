@@ -55,6 +55,10 @@ android {
     }
 }
 
+// CI only: `-PallowUnsignedRelease=true` builds an unsigned bundle that cannot be
+// installed or uploaded. Without it, release builds fail closed below.
+val allowUnsignedRelease = providers.gradleProperty("allowUnsignedRelease").orNull == "true"
+
 gradle.taskGraph.whenReady {
     val requestsRelease = allTasks.any {
         it.name.contains("release", ignoreCase = true) &&
@@ -62,7 +66,7 @@ gradle.taskGraph.whenReady {
                 it.name.contains("assemble", ignoreCase = true) ||
                 it.name.contains("package", ignoreCase = true))
     }
-    if (requestsRelease && !keystorePropertiesFile.exists()) {
+    if (requestsRelease && !keystorePropertiesFile.exists() && !allowUnsignedRelease) {
         throw GradleException(
             "Release signing is not configured. Provide ignored android/key.properties and an upload keystore.",
         )
